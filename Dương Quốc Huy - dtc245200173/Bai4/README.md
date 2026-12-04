@@ -54,6 +54,8 @@ Mã HTTP của 9 ca lần lượt là **200, 200, 200, 400, 400, 400, 400, 405, 
 
 ### EduSubmit GraphQL
 
+![Kết quả EduSubmit GraphQL trong VS Code, hai truy vấn hợp lệ, lỗi 400 và so sánh REST 639 byte với GraphQL 175 byte](anh/edusubmit-graphql-ket-qua.jpg)
+
 Hai kết quả dưới đây trích bài tập đầu tiên từ các phản hồi của cùng điểm cuối `POST /graphql`.
 
 ```text
