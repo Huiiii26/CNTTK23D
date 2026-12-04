@@ -13,4 +13,11 @@ app.MapGet("/api/assignments/{id:int}", (int id) =>
         ? Results.Ok(assignment)
         : Results.NotFound());
 
+var executor = new SimpleGraphqlExecutor(Assignment.SampleData);
+app.MapPost("/graphql", (GraphqlRequest request) =>
+{
+    var response = executor.Execute(request.Query);
+    return response.Errors is null ? Results.Ok(response) : Results.BadRequest(response);
+});
+
 app.Run();
