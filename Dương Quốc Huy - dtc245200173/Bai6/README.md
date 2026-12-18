@@ -96,13 +96,13 @@ Ready đếm message chưa được giao. Unacked đếm message đã giao và c
 ## 4. Bài tập mở rộng
 
 - BT1: thêm Priority mặc định 1, chấp nhận từ 1 đến 3. Worker in priority trong log; HTTP ca 7 và ca 8 kiểm tra dữ liệu hợp lệ và không hợp lệ.
-- BT2: có thể chạy W1, W2, W3 bằng biến WORKER_NAME và cùng một queue. Prefetch=1 giúp mỗi worker nhận việc khi rảnh. Thực nghiệm gửi 10 bài 1010–1019, cả 10 đều trả 202.
+- BT2: có thể chạy W1, W2, W3 bằng biến WORKER_NAME và cùng một queue. Prefetch=1 giúp mỗi worker nhận việc khi rảnh. Thực nghiệm gửi 10 bài 1018–1027, cả 10 đều trả 202.
 
 | Worker | ID bài đã chấm | Số bài |
 | --- | --- | --- |
-| W1 | 1011, 1014, 1017 | 3 |
-| W2 | 1012, 1015, 1018 | 3 |
-| W3 | 1010, 1013, 1016, 1019 | 4 |
+| W1 | 1018, 1021, 1024, 1027 | 4 |
+| W2 | 1019, 1022, 1025 | 3 |
+| W3 | 1020, 1023, 1026 | 3 |
 | Tổng | Không trùng ID | 10 |
 
 ![Kết quả 3 worker thực tế](anh/BT2.jpg)
@@ -113,14 +113,14 @@ Ready đếm message chưa được giao. Unacked đếm message đã giao và c
 
 | Ca | Thao tác | Dự đoán | Kết quả thực tế | Ảnh |
 |---|---|---|---|---|
-| PT1 | POST thiếu answerText | 202, worker lỗi, Unacked=1 | HTTP 202, submission 1003 lỗi thiếu answerText, Unacked=1 | ![PT1](anh/PT1.jpg) ![Queue PT1](anh/PT1-queue.jpg) |
+| PT1 | POST thiếu answerText | 202, worker lỗi, Unacked=1 | HTTP 202, submission 1002 lỗi thiếu answerText, Unacked=1 | ![PT1](anh/PT1.jpg) ![Queue PT1](anh/PT1-queue.jpg) |
 | PT2 | Dừng RabbitMQ rồi POST | HTTP 500 BrokerUnreachableException | HTTP 500, detail BrokerUnreachableException | ![PT2](anh/PT2.jpg) |
-| PT3 | Tắt worker khi đang xử lý, bật worker thứ hai | Unacked 1 chuyển Ready 1, worker nhận GIAO LAI | Bài 1006 quay về Ready=1; W2 nhận GIAO LAI và ACK | ![PT3a](anh/PT3a.jpg) ![PT3b](anh/PT3b.jpg) |
-| PT4 | Tắt worker, gửi 3 bài, bật lại | Ready 3 rồi về 0 | Bài 1007–1009 được nhận với 202; W3 chấm cả ba, Ready=0 | ![PT4a](anh/PT4a.jpg) ![Queue chờ](anh/PT4a-queue.jpg) ![PT4b](anh/PT4b.jpg) ![Queue rỗng](anh/PT4b-queue.jpg) |
+| PT3 | Tắt worker khi đang xử lý, bật worker thứ hai | Unacked 1 chuyển Ready 1, worker nhận GIAO LAI | Bài 1004 quay về Ready=1; W2 nhận GIAO LAI và ACK | ![PT3a](anh/PT3a.jpg) ![PT3b](anh/PT3b.jpg) |
+| PT4 | Tắt worker, gửi 3 bài, bật lại | Ready 3 rồi về 0 | Bài 1005–1007 được nhận với 202; W3 chấm cả ba, Ready=0 | ![PT4a](anh/PT4a.jpg) ![Queue chờ](anh/PT4a-queue.jpg) ![PT4b](anh/PT4b.jpg) ![Queue rỗng](anh/PT4b-queue.jpg) |
 
 Trong PT1 bản mặc định cố ý bỏ qua kiểm tra answerText để quan sát lỗi trước khi ACK; bật cấu hình ValidateAnswerText=true để từ chối sớm dữ liệu này.
 
 ## 6. Kết quả build
 
-Cả hai solution chạy dotnet build thành công, 0 lỗi và 0 cảnh báo. Các ảnh được chụp trên máy thực hành. Ảnh nhật ký trong VS Code hiển thị đầu ra ghi lại trực tiếp khi chạy lệnh; ảnh trang Queues hiển thị trạng thái RabbitMQ thật. Mã commit e6a61c6 và 3b5e0af trên ảnh là các commit trước khi lưu minh chứng.
+Cả hai solution chạy dotnet build thành công, 0 lỗi và 0 cảnh báo. Các ảnh ca chạy và phá thử được chụp trực tiếp từ Windows Terminal trong lần thực nghiệm lại. Mã commit 225bc5a trên ảnh là commit trước khi cập nhật minh chứng. Các ảnh trang Queues là ảnh RabbitMQ Management của lần thực nghiệm trước, với cùng trạng thái Ready và Unacked.
 
