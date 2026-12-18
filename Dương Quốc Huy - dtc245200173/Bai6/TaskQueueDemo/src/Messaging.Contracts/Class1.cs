@@ -1,6 +1,8 @@
-﻿namespace Messaging.Contracts;
+namespace Messaging.Contracts;
 
-public class Class1
+public static class QueueNames
 {
-
+    public const string TaskQueue = "demo.task.queue";
 }
+
+public sealed record TaskMessage(string TaskId, string TaskName, int Priority, DateTimeOffset CreatedAt);
