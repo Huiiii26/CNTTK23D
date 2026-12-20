@@ -13,8 +13,8 @@ public class Worker(ILogger<Worker> logger, IConfiguration configuration) : Back
         var factory = new ConnectionFactory { HostName = configuration["RabbitMq:HostName"] ?? "localhost" };
         await using var connection = await factory.CreateConnectionAsync(stoppingToken);
         await using var channel = await connection.CreateChannelAsync(cancellationToken: stoppingToken);
-        await channel.QueueDeclareAsync(QueueNames.TaskQueue, true, false, false, cancellationToken: stoppingToken);
-        await channel.BasicQosAsync(0, 1, false, stoppingToken);
+        await channel.QueueDeclareAsync(QueueNames.TaskQueue, durable: true, exclusive: false, autoDelete: false, cancellationToken: stoppingToken);
+        await channel.BasicQosAsync(prefetchSize: 0, prefetchCount: 1, global: false, cancellationToken: stoppingToken);
         var total = 0;
         var consumer = new AsyncEventingBasicConsumer(channel);
         consumer.ReceivedAsync += async (_, delivery) =>
@@ -29,7 +29,7 @@ public class Worker(ILogger<Worker> logger, IConfiguration configuration) : Back
             catch (JsonException)
             {
                 logger.LogWarning("[{Name}] JSON hong - NACK khong requeue", name);
-                await channel.BasicNackAsync(delivery.DeliveryTag, false, false);
+                await channel.BasicNackAsync(delivery.DeliveryTag, multiple: false, requeue: false);
                 return;
             }
             logger.LogInformation("[{Name}] Nhan {Id}: {Task}, priority={Priority} {Redelivery}", name,
@@ -37,15 +37,15 @@ public class Worker(ILogger<Worker> logger, IConfiguration configuration) : Back
             if (task.TaskName.Contains("tam-thoi") && !delivery.Redelivered)
             {
                 logger.LogWarning("[{Name}] Loi tam thoi - NACK requeue", name);
-                await channel.BasicNackAsync(delivery.DeliveryTag, false, true);
+                await channel.BasicNackAsync(delivery.DeliveryTag, multiple: false, requeue: true);
                 return;
             }
             await Task.Delay(TimeSpan.FromSeconds(task.Priority == 3 ? 1 : 2), stoppingToken);
-            await channel.BasicAckAsync(delivery.DeliveryTag, false);
+            await channel.BasicAckAsync(delivery.DeliveryTag, multiple: false);
             logger.LogInformation("[{Name}] ACK {Id}; tong hoan thanh {Total}", name, task.TaskId, ++total);
         };
-        await channel.BasicConsumeAsync(QueueNames.TaskQueue, false, consumer, cancellationToken: stoppingToken);
-        logger.LogInformation("[{Name}] Dang cho viec tu {Queue}", name, QueueNames.TaskQueue);
+        await channel.BasicConsumeAsync(QueueNames.TaskQueue, autoAck: false, consumer: consumer, cancellationToken: stoppingToken);
+        logger.LogInformation("[{Name}] Dang cho viec tu {Queue} (durable=true, autoAck=false, prefetchCount=1)", name, QueueNames.TaskQueue);
         await Task.Delay(Timeout.Infinite, stoppingToken);
     }
 }

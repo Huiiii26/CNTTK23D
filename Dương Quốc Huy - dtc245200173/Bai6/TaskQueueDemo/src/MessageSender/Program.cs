@@ -15,15 +15,15 @@ if (count is < 1 or > 100 || priority is < 1 or > 3)
 
 var factory = new ConnectionFactory { HostName = Environment.GetEnvironmentVariable("RabbitMq__HostName") ?? "localhost" };
 await using var connection = await factory.CreateConnectionAsync();
-await using var channel = await connection.CreateChannelAsync(new CreateChannelOptions(true, true));
-await channel.QueueDeclareAsync(QueueNames.TaskQueue, true, false, false);
+await using var channel = await connection.CreateChannelAsync(new CreateChannelOptions(publisherConfirmationsEnabled: true, publisherConfirmationTrackingEnabled: true));
+await channel.QueueDeclareAsync(QueueNames.TaskQueue, durable: true, exclusive: false, autoDelete: false);
 
 for (var i = 1; i <= count; i++)
 {
     var message = new TaskMessage($"TASK-{i:0000}", $"{name} {i}", priority, DateTimeOffset.UtcNow);
     var body = Encoding.UTF8.GetBytes(malformed ? "{ day-khong-phai-json" : JsonSerializer.Serialize(message));
     var props = new BasicProperties { ContentType = "application/json", MessageId = message.TaskId, Persistent = true };
-    await channel.BasicPublishAsync(string.Empty, QueueNames.TaskQueue, true, props, body);
+    await channel.BasicPublishAsync(exchange: string.Empty, routingKey: QueueNames.TaskQueue, mandatory: true, basicProperties: props, body: body);
     Console.WriteLine($"Da gui {message.TaskId}: {message.TaskName}, priority={priority} ({body.Length} byte)");
 }
 Console.WriteLine($"Xong. Da dua {count} viec vao {QueueNames.TaskQueue}.");

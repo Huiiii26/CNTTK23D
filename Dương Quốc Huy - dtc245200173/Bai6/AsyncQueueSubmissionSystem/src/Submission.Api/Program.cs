@@ -24,13 +24,13 @@ app.MapPost("/api/submissions", async (SubmitAssignmentRequest request, Cancella
     try
     {
         await using var connection = await factory.CreateConnectionAsync(ct);
-        await using var channel = await connection.CreateChannelAsync(new CreateChannelOptions(true, true), ct);
-        await channel.QueueDeclareAsync(MessagingNames.GradingQueue, true, false, false, cancellationToken: ct);
+        await using var channel = await connection.CreateChannelAsync(new CreateChannelOptions(publisherConfirmationsEnabled: true, publisherConfirmationTrackingEnabled: true), ct);
+        await channel.QueueDeclareAsync(MessagingNames.GradingQueue, durable: true, exclusive: false, autoDelete: false, cancellationToken: ct);
         var body = JsonSerializer.SerializeToUtf8Bytes(job);
         var properties = new BasicProperties { ContentType = "application/json", Persistent = true, MessageId = id.ToString() };
-        await channel.BasicPublishAsync(string.Empty, MessagingNames.GradingQueue, true, properties, body, ct);
+        await channel.BasicPublishAsync(exchange: string.Empty, routingKey: MessagingNames.GradingQueue, mandatory: true, basicProperties: properties, body: body, cancellationToken: ct);
         submissions[id] = "Processing";
-        app.Logger.LogInformation("Published submission {Id}, priority={Priority}", id, job.Priority);
+        app.Logger.LogInformation("Published submission {Id}, priority={Priority} (durable=true, persistent=true, publisher confirmed)", id, job.Priority);
         var url = $"/api/submissions/{id}";
         return Results.Accepted(url, new SubmissionAcceptedResponse(id, "Processing", url));
     }
