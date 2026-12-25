@@ -215,3 +215,21 @@ Có thể xem nhật ký đã chạy bằng `./hien-thi-kiem-thu.ps1 -Ca PT4a` v
 ![Kết quả client SignalR](anh/SignalR-terminal.png)
 
 Ảnh này ghi kết quả client SignalR, chưa hiển thị Analytics.Worker theo yêu cầu ảnh B7.
+
+## B4 – Chạy EduSubmit
+
+Ảnh được chụp theo từng phần của lần chạy.
+
+### Hai API
+
+![Submission.Api và Notification.Api](anh/B4-apis.png)
+
+### Worker chấm bài
+
+![Grading.Worker nhận và chấm bài](anh/B4-worker.png)
+
+### Client nhận điểm
+
+![Submission.RealtimeClient nhận điểm qua SignalR](anh/B4-client.png)
+
+Đề yêu cầu bốn cửa sổ cùng trong một ảnh B4. Các ảnh trên ghi lại từng phần của lần chạy.
