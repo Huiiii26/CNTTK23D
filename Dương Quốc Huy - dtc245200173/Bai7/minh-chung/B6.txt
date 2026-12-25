@@ -1,3 +1,10 @@
+DƯƠNG QUỐC HUY - DTC245200173
+Get-Location
+D:\Code_demo\bai1\Dương Quốc Huy - dtc245200173\Bai7
+git rev-parse --short HEAD
+71bbb5c
+
+--- Nhat ky B6 ---
 B6 - Nhat ky Analytics.Worker
 [dtc245200173] [09:21:30] submission.received #17303
 [dtc245200173] Thong ke: da nhan 3 bai, da cham 2 bai

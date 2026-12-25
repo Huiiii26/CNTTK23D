@@ -1,3 +1,10 @@
+DƯƠNG QUỐC HUY - DTC245200173
+Get-Location
+D:\Code_demo\bai1\Dương Quốc Huy - dtc245200173\Bai7
+git rev-parse --short HEAD
+71bbb5c
+
+--- Nhat ky PT3 ---
 PT3 - Nhat ky lan thu truoc: routing key submission.grade
 --- Worker ---
 [dtc245200173] Grading.Worker dang nghe job.

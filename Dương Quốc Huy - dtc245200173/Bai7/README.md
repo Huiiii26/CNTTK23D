@@ -218,6 +218,10 @@ Có thể xem nhật ký đã chạy bằng `./hien-thi-kiem-thu.ps1 -Ca PT4a` v
 
 ## B4 – Chạy EduSubmit
 
+### Toàn bộ luồng chạy
+
+![B4 – Hai API, worker và client nhận điểm qua SignalR](anh/B4-full.png)
+
 Ảnh được chụp theo từng phần của lần chạy.
 
 ### Hai API
@@ -233,3 +237,8 @@ Có thể xem nhật ký đã chạy bằng `./hien-thi-kiem-thu.ps1 -Ca PT4a` v
 ![Submission.RealtimeClient nhận điểm qua SignalR](anh/B4-client.png)
 
 Đề yêu cầu bốn cửa sổ cùng trong một ảnh B4. Các ảnh trên ghi lại từng phần của lần chạy.
+
+
+### B7 – Analytics và SignalR
+
+![B7 – Analytics nhận sự kiện và client nhận điểm qua SignalR](anh/B7-analytics.png)

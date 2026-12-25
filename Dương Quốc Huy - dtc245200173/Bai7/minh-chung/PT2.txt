@@ -1,3 +1,10 @@
+DƯƠNG QUỐC HUY - DTC245200173
+Get-Location
+D:\Code_demo\bai1\Dương Quốc Huy - dtc245200173\Bai7
+git rev-parse --short HEAD
+71bbb5c
+
+--- Nhat ky PT2 ---
 PT2 - Dung Notification.Api, nop hai bai, bat lai
 POST 202 {"submissionId":17302,"status":"Processing","statusUrl":"/api/submissions/17302"}
 POST 202 {"submissionId":17303,"status":"Processing","statusUrl":"/api/submissions/17303"}
