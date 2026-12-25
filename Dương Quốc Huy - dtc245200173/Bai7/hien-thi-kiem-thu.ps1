@@ -1,12 +1,13 @@
 param(
-    [ValidateSet('B2','B4','B6','B7','PT1','PT2','PT3','PT4','HTTP')]
+    [ValidateSet('B2','B4','B6','B7','PT1','PT2','PT3','PT4','PT4a','PT4b','HTTP')]
     [string]$Ca = 'PT2',
     [switch]$NoClear
 )
 $ErrorActionPreference = 'Stop'
 Push-Location $PSScriptRoot
 try {
-    $log = Join-Path $PSScriptRoot "minh-chung/$Ca.txt"
+    $logName = if ($Ca -in @('PT4a','PT4b')) { 'PT4' } else { $Ca }
+    $log = Join-Path $PSScriptRoot "minh-chung/$logName.txt"
     if (-not (Test-Path -LiteralPath $log)) { throw "Khong tim thay $log" }
     if (-not $NoClear) { Clear-Host }
     Write-Host "BAI7 | $Ca | DUONG QUOC HUY"
@@ -18,6 +19,12 @@ try {
     Write-Host "COMMIT: $commit"
     Write-Host "PS> Hien thi nhat ky da luu: minh-chung/$Ca.txt"
     $lines = @(Get-Content -LiteralPath $log)
+    if ($Ca -in @('PT4a','PT4b')) {
+        $split = [array]::IndexOf($lines, '--- Publisher (allow-duplicates) ---')
+        if ($split -lt 0) { throw 'Khong tim thay phan PT4b' }
+        if ($Ca -eq 'PT4a') { $lines = @($lines | Select-Object -First $split) }
+        else { $lines = @($lines | Select-Object -Skip $split) }
+    }
     $marker = -1
     for ($i = 0; $i -lt $lines.Count; $i++) {
         if ($lines[$i] -match '^--- Nhat ky ') { $marker = $i; break }

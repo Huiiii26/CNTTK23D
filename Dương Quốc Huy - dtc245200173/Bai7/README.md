@@ -174,3 +174,18 @@ Chạy `dotnet run --project src/Analytics.Worker` trước khi nộp bài. Dị
 ## Kiểm tra HTTP
 
 Chạy `dotnet build` lần lượt trong `PubSubDemo` và `EventDrivenNotificationSystem`. Hai solution build thành công, 0 lỗi. Các ca 1–9 lần lượt trả 200, 200, 202, 200, 200, 404, 404, 400, 200. Ca 4 đọc `Processing` từ Submission.Api. Ca 5 đọc `Graded`, điểm 8 từ Notification.Api. Hai nơi lưu trạng thái riêng trong RAM.
+
+## Danh sách ảnh cần bổ sung
+
+Đối chiếu đề, các ảnh còn thiếu là B2, B4, B6, PT4a, PT4b. B7 là ảnh cộng điểm. Ảnh hiện có của B1, PT1, PT2 và PT3 cũng cần đối chiếu nội dung với đề trước khi nộp.
+
+| Ảnh | Nội dung cần thấy |
+| --- | --- |
+| B2 | Publisher và ba subscriber trên cùng màn hình, có EventId và MSSV |
+| B4 | Submission.Api, Notification.Api, Grading.Worker và client nhận SignalR |
+| B6 | requests.http bên trái và phản hồi ca 5 bên phải |
+| PT4a | Subscriber bỏ qua EventId trùng |
+| PT4b | Subscriber xử lý cùng EventId hai lần khi tắt chống trùng |
+| B7 | Analytics.Worker nhận submission.received và submission.graded |
+
+Có thể xem nhật ký đã chạy bằng `./hien-thi-kiem-thu.ps1 -Ca PT4a` và `-Ca PT4b`. Nhật ký hỗ trợ đối chiếu kết quả. Khi chụp minh chứng, dùng bố cục và chương trình đang chạy theo đề, giữ rõ MSSV và đường dẫn.
