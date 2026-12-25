@@ -1,6 +1,6 @@
 # Bài 7 – Event-driven và Pub/Sub
 
-**Dương Quốc Huy · dtc245200173 · CNTT K23D**
+**DƯƠNG QUỐC HUY - DTC245200173** · CNTT K23D
 
 ## Chạy trên Windows
 
@@ -14,7 +14,7 @@ Nếu container đã có, dùng `docker start edusubmit-bai7`. Mở [RabbitMQ Ma
 
 ![B1 – Overview và tên máy](anh/B1.png)
 
-### PubSubDemo
+## Phần 1 – PubSubDemo
 
 Trong `PubSubDemo`, chạy `dotnet build`. Mở ba terminal cho ba subscriber. Khi cả ba đã đăng ký, chạy publisher ở terminal thứ tư.
 
@@ -27,9 +27,27 @@ dotnet run --project src/EventPublisher
 
 Kết quả B2 lúc 08:31:58 cho thấy publisher phát 5 sự kiện. `order.*` nhận 3, `user.*` nhận 2 và `#` nhận 5. 
 
-![B3 – Ba binding của demo.events](anh/B3.png) Chế độ `v2` thêm trường Priority. Subscriber cũ vẫn đọc được các trường đã biết.
+![B3 – Ba binding của demo.events](anh/B3.png)
 
-### EduSubmit 7.3
+### Kiểm tra phiên bản sự kiện
+
+Giữ subscriber `order.*` và chạy lệnh sau trong thư mục `PubSubDemo`.
+
+```powershell
+dotnet run --project src/EventPublisher -- v2
+```
+
+Chế độ `v2` thêm trường Priority. Subscriber cũ vẫn đọc được các trường đã biết. Đối chiếu EventId giữa publisher và subscriber để xác nhận cùng sự kiện.
+
+### Kiểm tra mẫu routing key
+
+```powershell
+dotnet run --project src/EventPublisher -- order.created.v2
+```
+
+Chạy subscriber với `order.*`, `order.#` và `#` trước khi phát. Chỉ hai mẫu sau khớp khóa ba phần. Xem kết quả PT1 bên dưới.
+
+## Phần 2 – EduSubmit 7.3
 
 Trong `EventDrivenNotificationSystem`, chạy `dotnet build` rồi mở một terminal cho mỗi lệnh. Đợi ba dịch vụ sẵn sàng trước khi chạy client.
 
@@ -48,12 +66,49 @@ Mở [requests.http](EventDrivenNotificationSystem/requests.http) bằng REST Cl
 
 ## Phá thử
 
+Mỗi ca ghi dự đoán trước khi chạy, kết quả quan sát và giải thích. Có thể chạy lại theo hướng dẫn sau.
+
+### PT1 – Routing key nhiều cấp
+
+Trong `PubSubDemo`, mở ba terminal chạy subscriber với `order.*`, `order.#` và `#`. Ở terminal thứ tư chạy `dotnet run --project src/EventPublisher -- order.created.v2`. So sánh EventId ở hai bên nhận.
+
+### PT2 – Dừng dịch vụ thông báo
+
+Giữ Submission.Api và Grading.Worker chạy. Dừng Notification.Api bằng Ctrl+C, nộp hai bài qua POST trong requests.http. Trong RabbitMQ Management, mở queue `edusubmit.notifications.submission-graded` và xem Ready cùng Consumers. Chạy lại Notification.Api rồi kiểm tra hai kết quả qua endpoint notifications.
+
+### PT3 – Khóa phát không khớp
+
+Trong bản thử của Grading.Worker, đổi khóa phát từ `submission.graded` thành `submission.grade`. Chạy worker và client với hai API đang hoạt động. Quan sát client chờ 15 giây. Khôi phục khóa đúng và build lại worker sau khi thử.
+
+### PT4 – Sự kiện trùng
+
+Trong `PubSubDemo`, chạy subscriber `order.*` rồi phát hai bản cùng EventId. Dừng subscriber trước khi đổi chế độ.
+
+```powershell
+dotnet run --project src/EventPublisher -- dup
+```
+
+Chạy subscriber với `dotnet run --project src/EventSubscriber -- "order.*" --allow-duplicates`, sau đó phát lại bằng lệnh trên. So sánh số lần xử lý với lần bật chống trùng.
+
+### Kết quả các ca phá thử
+
 | Ca | Thao tác | Dự đoán trước khi chạy | Kết quả | Giải thích | Ảnh |
 |---|---|---|---|---|---|
 | PT1 | Phát `order.created.v2` | `order.*` bỏ qua, `order.#` và `#` nhận | EVT-0173-c9f1b1 chỉ đến `order.#` và `#` | `*` khớp một từ, `#` khớp từ 0 đến nhiều từ sau `order` | |
 | PT2 | Tắt Notification.Api, nộp 2 bài, bật lại | Ready tăng lên 2, sau đó nhận đủ 2 sự kiện | 17303 và 17304 chờ với Ready=2, Consumers=0. Nhận đủ lúc 08:37:09 | Queue bền vẫn còn binding khi dịch vụ dừng | ![PT2a](anh/PT2a.png) |
 | PT3 | Đổi khóa thành `submission.grade` | Worker vẫn phát, client hết 15 giây | Bài 17305 được chấm 8 điểm, client hết 15 giây | Khóa thiếu chữ d nên không khớp binding. Đã khôi phục `submission.graded` | |
 | PT4 | Phát `dup` với hai chế độ chống trùng | Có TryAdd xử lý một lần, bỏ qua TryAdd xử lý hai lần | EVT-0173-77f12d bị bỏ qua lần hai. EVT-0173-8ad128 được xử lý hai lần | `TryAdd` nhận diện EventId đã xử lý. Chế độ `--allow-duplicates` bỏ qua kiểm tra | |
+
+## Minh chứng hiện có
+
+| Minh chứng | Nội dung | Tệp |
+| --- | --- | --- |
+| B1 | RabbitMQ Overview, tên node trước khi đổi tên cụm | [B1](anh/B1.png) |
+| B3 | Exchange và các binding | [B3](anh/B3.png) |
+| B5 | Kết nối của các dịch vụ | [B5](anh/B5.png) |
+| PT2a | Hàng đợi khi Notification.Api dừng | [PT2a](anh/PT2a.png) |
+
+Các kết quả còn lại được ghi bằng văn bản ở trên. Chưa có ảnh riêng cho đầu ra các terminal B2, PT1, PT2 sau khi bật lại, PT3 và PT4. Khi chụp bổ sung, giữ đường dẫn chứa MSSV và đầu ra tương ứng trong cửa sổ.
 
 ## Ba câu giải thích
 
@@ -83,4 +138,4 @@ Chạy `dotnet run --project src/Analytics.Worker` trước khi nộp bài. Dị
 
 ## Kiểm tra HTTP
 
-Hai solution build thành công, 0 lỗi. Các ca 1–9 lần lượt trả 200, 200, 202, 200, 200, 404, 404, 400, 200. Ca 4 đọc `Processing` từ Submission.Api. Ca 5 đọc `Graded`, điểm 8 từ Notification.Api. Hai nơi lưu trạng thái riêng trong RAM.
+Chạy `dotnet build` lần lượt trong `PubSubDemo` và `EventDrivenNotificationSystem`. Hai solution build thành công, 0 lỗi. Các ca 1–9 lần lượt trả 200, 200, 202, 200, 200, 404, 404, 400, 200. Ca 4 đọc `Processing` từ Submission.Api. Ca 5 đọc `Graded`, điểm 8 từ Notification.Api. Hai nơi lưu trạng thái riêng trong RAM.
