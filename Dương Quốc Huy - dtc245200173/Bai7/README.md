@@ -101,6 +101,25 @@ Chạy subscriber với `dotnet run --project src/EventSubscriber -- "order.*" -
 | PT3 | Đổi khóa thành `submission.grade` | Worker vẫn phát, client hết 15 giây | Bài 17305 được chấm 8 điểm, client hết 15 giây | Khóa thiếu chữ d nên không khớp binding. Đã khôi phục `submission.graded` | |
 | PT4 | Phát `dup` với hai chế độ chống trùng | Có TryAdd xử lý một lần, bỏ qua TryAdd xử lý hai lần | EVT-0173-701799 bị bỏ qua lần hai. EVT-0173-ef92b5 được xử lý hai lần | `TryAdd` nhận diện EventId đã xử lý. Chế độ `--allow-duplicates` bỏ qua kiểm tra | |
 
+## Ảnh phá thử
+
+### PT1 – Routing key nhiều cấp
+
+Ảnh hiển thị đường dẫn, commit và phần đầu nhật ký PT1. Phần kết quả đầy đủ nằm trong [PT1.txt](minh-chung/PT1.txt).
+
+![PT1 – Đường dẫn, commit và nhật ký](anh/PT1.png)
+
+### PT2 – Dừng dịch vụ thông báo
+
+Ảnh hiển thị hai thông báo chờ và kết quả sau khi bật lại dịch vụ. Ảnh hàng đợi RabbitMQ nằm ở [PT2a](anh/PT2a.png).
+
+![PT2 – Kết quả dừng và bật lại](anh/PT2b.png)
+
+### PT3 – Khóa phát không khớp
+
+Ảnh hiển thị worker phát khóa sai và client hết thời gian chờ. Ảnh này chưa thấy dòng commit; có thể chụp lại với phần đầu terminal nếu cần.
+
+![PT3 – Worker và client](anh/PT3.png)
 ## Minh chứng hiện có
 
 | Minh chứng | Nội dung | Tệp |
@@ -124,7 +143,7 @@ Chạy subscriber với `dotnet run --project src/EventSubscriber -- "order.*" -
 | PT4 – Trùng sự kiện | [Nhật ký](minh-chung/PT4.txt) |
 | HTTP – 9 ca | [Nhật ký](minh-chung/HTTP.txt) |
 
-Nhật ký là đầu ra văn bản. Hiện chưa có ảnh chụp riêng cho các terminal B2, B4, B6, B7, PT1, PT3 và PT4. Khi chụp bổ sung, giữ đường dẫn chứa MSSV và đầu ra tương ứng trong cửa sổ.
+Nhật ký là đầu ra văn bản. Ảnh đã gửi cho PT1, PT2 và PT3 được đặt ở mục Ảnh phá thử. B2, B4, B6, B7 và PT4 hiện có nhật ký văn bản. Khi chụp bổ sung, giữ đường dẫn chứa MSSV và đầu ra tương ứng trong cửa sổ.
 
 ## Ba câu giải thích
 
