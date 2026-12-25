@@ -1,0 +1,4 @@
+B4 - Publisher v2
+[dtc245200173] [09:22:04] Da phat EVT-0173-5a9cd2 key=order.created
+--- Subscriber order.* ---
+[dtc245200173] [09:22:04] Nhan: EVT-0173-5a9cd2 [order.created] v2.0

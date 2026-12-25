@@ -25,9 +25,11 @@ dotnet run --project src/EventSubscriber -- "#"
 dotnet run --project src/EventPublisher
 ```
 
-Kết quả B2 lúc 08:31:58 cho thấy publisher phát 5 sự kiện. `order.*` nhận 3, `user.*` nhận 2 và `#` nhận 5. 
+Kết quả [B2](minh-chung/B2.txt) cho thấy publisher phát 5 sự kiện. `order.*` nhận 3, `user.*` nhận 2 và `#` nhận 5.
 
 ![B3 – Ba binding của demo.events](anh/B3.png)
+
+[Nhật ký B4](minh-chung/B4.txt)
 
 ### Kiểm tra phiên bản sự kiện
 
@@ -58,7 +60,7 @@ dotnet run --project src/Grading.Worker
 dotnet run --project src/Submission.RealtimeClient
 ```
 
-Bài 17301 được nộp lúc 08:33:01. Lúc 08:33:03, worker chấm 8 điểm, Notification.Api nhận sự kiện và client nhận điểm qua SignalR.
+[Nhật ký B6](minh-chung/B6.txt) ghi số bài của Analytics.Worker. [B7](minh-chung/B7.txt) ghi client nhận điểm qua SignalR cho bài 17304 lúc 09:22:32.
 
 ![B5 – Tên kết nối của worker và dịch vụ thông báo](anh/B5.png)
 
@@ -94,10 +96,10 @@ Chạy subscriber với `dotnet run --project src/EventSubscriber -- "order.*" -
 
 | Ca | Thao tác | Dự đoán trước khi chạy | Kết quả | Giải thích | Ảnh |
 |---|---|---|---|---|---|
-| PT1 | Phát `order.created.v2` | `order.*` bỏ qua, `order.#` và `#` nhận | EVT-0173-c9f1b1 chỉ đến `order.#` và `#` | `*` khớp một từ, `#` khớp từ 0 đến nhiều từ sau `order` | |
-| PT2 | Tắt Notification.Api, nộp 2 bài, bật lại | Ready tăng lên 2, sau đó nhận đủ 2 sự kiện | 17303 và 17304 chờ với Ready=2, Consumers=0. Nhận đủ lúc 08:37:09 | Queue bền vẫn còn binding khi dịch vụ dừng | ![PT2a](anh/PT2a.png) |
+| PT1 | Phát `order.created.v2` | `order.*` bỏ qua, `order.#` và `#` nhận | EVT-0173-814139 đến `order.#`; mẫu `#` cũng khớp | `*` khớp một từ, `#` khớp từ 0 đến nhiều từ sau `order` | |
+| PT2 | Tắt Notification.Api, nộp 2 bài, bật lại | Ready tăng lên 2, sau đó nhận đủ 2 sự kiện | 17302 và 17303 chờ với Ready=2, Consumers=0. Cả hai nhận điểm 6 khi bật lại | Queue bền vẫn còn binding khi dịch vụ dừng | ![PT2a](anh/PT2a.png) |
 | PT3 | Đổi khóa thành `submission.grade` | Worker vẫn phát, client hết 15 giây | Bài 17305 được chấm 8 điểm, client hết 15 giây | Khóa thiếu chữ d nên không khớp binding. Đã khôi phục `submission.graded` | |
-| PT4 | Phát `dup` với hai chế độ chống trùng | Có TryAdd xử lý một lần, bỏ qua TryAdd xử lý hai lần | EVT-0173-77f12d bị bỏ qua lần hai. EVT-0173-8ad128 được xử lý hai lần | `TryAdd` nhận diện EventId đã xử lý. Chế độ `--allow-duplicates` bỏ qua kiểm tra | |
+| PT4 | Phát `dup` với hai chế độ chống trùng | Có TryAdd xử lý một lần, bỏ qua TryAdd xử lý hai lần | EVT-0173-701799 bị bỏ qua lần hai. EVT-0173-ef92b5 được xử lý hai lần | `TryAdd` nhận diện EventId đã xử lý. Chế độ `--allow-duplicates` bỏ qua kiểm tra | |
 
 ## Minh chứng hiện có
 
@@ -108,7 +110,21 @@ Chạy subscriber với `dotnet run --project src/EventSubscriber -- "order.*" -
 | B5 | Kết nối của các dịch vụ | [B5](anh/B5.png) |
 | PT2a | Hàng đợi khi Notification.Api dừng | [PT2a](anh/PT2a.png) |
 
-Các kết quả còn lại được ghi bằng văn bản ở trên. Chưa có ảnh riêng cho đầu ra các terminal B2, PT1, PT2 sau khi bật lại, PT3 và PT4. Khi chụp bổ sung, giữ đường dẫn chứa MSSV và đầu ra tương ứng trong cửa sổ.
+### Nhật ký kiểm thử
+
+| Ca | Kết quả thực tế |
+| --- | --- |
+| B2 – Ba subscriber | [Nhật ký](minh-chung/B2.txt) |
+| B4 – Phiên bản v2 | [Nhật ký](minh-chung/B4.txt) |
+| B6 – Analytics | [Nhật ký](minh-chung/B6.txt) |
+| B7 – SignalR | [Nhật ký](minh-chung/B7.txt) |
+| PT1 – Routing key | [Nhật ký](minh-chung/PT1.txt) |
+| PT2 – Dừng và bật lại | [Nhật ký](minh-chung/PT2.txt) |
+| PT3 – Khóa sai | [Nhật ký lần thử trước](minh-chung/PT3.txt) |
+| PT4 – Trùng sự kiện | [Nhật ký](minh-chung/PT4.txt) |
+| HTTP – 9 ca | [Nhật ký](minh-chung/HTTP.txt) |
+
+Nhật ký là đầu ra văn bản. Hiện chưa có ảnh chụp riêng cho các terminal B2, B4, B6, B7, PT1, PT3 và PT4. Khi chụp bổ sung, giữ đường dẫn chứa MSSV và đầu ra tương ứng trong cửa sổ.
 
 ## Ba câu giải thích
 
@@ -126,7 +142,7 @@ Yêu cầu giao việc cho một bên xử lý. Sự kiện báo một việc đ
 
 ### 2. Vì sao mỗi subscriber cần hàng đợi riêng?
 
-Bài 6 có nhiều worker chia việc trên cùng một hàng đợi. Mỗi job được giao cho một worker tại một thời điểm. Bài 7 cần một bản sao cho từng bên quan tâm. B2 cho thấy cả `order.*` và `#` nhận `EVT-0173-4eb8ed`. Tổng số lượt nhận là 3 + 2 + 5 = 10 từ 5 sự kiện. PT1 cho thấy khóa ba cấp `order.created.v2` chỉ khớp `order.#` và `#`.
+Bài 6 có nhiều worker chia việc trên cùng một hàng đợi. Mỗi job được giao cho một worker tại một thời điểm. Bài 7 cần một bản sao cho từng bên quan tâm. B2 cho thấy cả `order.*` và `#` nhận `EVT-0173-56601f`. Tổng số lượt nhận là 3 + 2 + 5 = 10 từ 5 sự kiện. PT1 cho thấy khóa ba cấp `order.created.v2` chỉ khớp `order.#` và `#`.
 
 ### 3. Vì sao phát trước, ACK sau?
 
