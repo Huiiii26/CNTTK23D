@@ -189,3 +189,29 @@ Chạy `dotnet build` lần lượt trong `PubSubDemo` và `EventDrivenNotificat
 | B7 | Analytics.Worker nhận submission.received và submission.graded |
 
 Có thể xem nhật ký đã chạy bằng `./hien-thi-kiem-thu.ps1 -Ca PT4a` và `-Ca PT4b`. Nhật ký hỗ trợ đối chiếu kết quả. Khi chụp minh chứng, dùng bố cục và chương trình đang chạy theo đề, giữ rõ MSSV và đường dẫn.
+
+## Ảnh terminal bổ sung
+
+### B2 – Nhật ký publisher và ba subscriber
+
+![B2 – Nhật ký trong terminal](anh/B2-terminal.png)
+
+### B4 – Nhật ký phát sự kiện v2
+
+![Nhật ký v2 trong terminal](anh/B4-v2.png)
+
+Ảnh này ghi nhật ký publisher/subscriber v2. Ảnh B4 theo đề cần bốn cửa sổ EduSubmit chạy đồng thời.
+
+### PT4a – Bỏ qua sự kiện trùng
+
+![PT4a – dedup=True](anh/PT4a.png)
+
+### PT4b – Xử lý sự kiện trùng hai lần
+
+![PT4b – dedup=False](anh/PT4b.png)
+
+### Client nhận điểm qua SignalR
+
+![Kết quả client SignalR](anh/SignalR-terminal.png)
+
+Ảnh này ghi kết quả client SignalR, chưa hiển thị Analytics.Worker theo yêu cầu ảnh B7.
