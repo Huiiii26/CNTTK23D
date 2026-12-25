@@ -143,7 +143,7 @@ Chạy subscriber với `dotnet run --project src/EventSubscriber -- "order.*" -
 | PT4 – Trùng sự kiện | [Nhật ký](minh-chung/PT4.txt) |
 | HTTP – 9 ca | [Nhật ký](minh-chung/HTTP.txt) |
 
-Nhật ký là đầu ra văn bản. Ảnh đã gửi cho PT1, PT2 và PT3 được đặt ở mục Ảnh phá thử. B2, B4, B6, B7 và PT4 hiện có nhật ký văn bản. Khi chụp bổ sung, giữ đường dẫn chứa MSSV và đầu ra tương ứng trong cửa sổ.
+Nhật ký là đầu ra văn bản để đối chiếu. Ảnh PT1–PT4 nằm ở mục Ảnh phá thử và Ảnh terminal bổ sung. Ảnh B4 và B7 nằm ở cuối README.
 
 ## Ba câu giải thích
 
@@ -175,9 +175,9 @@ Chạy `dotnet run --project src/Analytics.Worker` trước khi nộp bài. Dị
 
 Chạy `dotnet build` lần lượt trong `PubSubDemo` và `EventDrivenNotificationSystem`. Hai solution build thành công, 0 lỗi. Các ca 1–9 lần lượt trả 200, 200, 202, 200, 200, 404, 404, 400, 200. Ca 4 đọc `Processing` từ Submission.Api. Ca 5 đọc `Graded`, điểm 8 từ Notification.Api. Hai nơi lưu trạng thái riêng trong RAM.
 
-## Danh sách ảnh cần bổ sung
+## Đối chiếu ảnh minh chứng
 
-Đối chiếu đề, các ảnh còn thiếu là B2, B4, B6, PT4a, PT4b. B7 là ảnh cộng điểm. Ảnh hiện có của B1, PT1, PT2 và PT3 cũng cần đối chiếu nội dung với đề trước khi nộp.
+Đã lưu ảnh B2, B4, B7, PT4a và PT4b trong thư mục anh. B7 là ảnh cộng điểm. B6 có nhật ký HTTP và ảnh requests.http cùng phản hồi ca 5. Ảnh PT3 cần thể hiện rõ dòng routing key đã sửa và đường dẫn hoặc mã commit.
 
 | Ảnh | Nội dung cần thấy |
 | --- | --- |
@@ -200,7 +200,7 @@ Có thể xem nhật ký đã chạy bằng `./hien-thi-kiem-thu.ps1 -Ca PT4a` v
 
 ![Nhật ký v2 trong terminal](anh/B4-v2.png)
 
-Ảnh này ghi nhật ký publisher/subscriber v2. Ảnh B4 theo đề cần bốn cửa sổ EduSubmit chạy đồng thời.
+Ảnh này ghi nhật ký publisher/subscriber v2. Ảnh chạy EduSubmit xem ở mục B4 – Chạy EduSubmit.
 
 ### PT4a – Bỏ qua sự kiện trùng
 
@@ -214,7 +214,7 @@ Có thể xem nhật ký đã chạy bằng `./hien-thi-kiem-thu.ps1 -Ca PT4a` v
 
 ![Kết quả client SignalR](anh/SignalR-terminal.png)
 
-Ảnh này ghi kết quả client SignalR, chưa hiển thị Analytics.Worker theo yêu cầu ảnh B7.
+Ảnh này ghi kết quả client SignalR. Xem thêm ảnh Analytics và SignalR ở mục B7 bên dưới.
 
 ## B4 – Chạy EduSubmit
 
@@ -222,7 +222,7 @@ Có thể xem nhật ký đã chạy bằng `./hien-thi-kiem-thu.ps1 -Ca PT4a` v
 
 ![B4 – Hai API, worker và client nhận điểm qua SignalR](anh/B4-full.png)
 
-Ảnh được chụp theo từng phần của lần chạy.
+Ảnh tổng hợp bốn terminal và các ảnh chi tiết của từng dịch vụ được đặt bên dưới.
 
 ### Hai API
 
@@ -236,9 +236,14 @@ Có thể xem nhật ký đã chạy bằng `./hien-thi-kiem-thu.ps1 -Ca PT4a` v
 
 ![Submission.RealtimeClient nhận điểm qua SignalR](anh/B4-client.png)
 
-Đề yêu cầu bốn cửa sổ cùng trong một ảnh B4. Các ảnh trên ghi lại từng phần của lần chạy.
+Ảnh B4 tổng thể hiển thị bốn terminal. Các ảnh chi tiết giúp đọc rõ kết quả từng dịch vụ.
 
 
 ### B7 – Analytics và SignalR
 
 ![B7 – Analytics nhận sự kiện và client nhận điểm qua SignalR](anh/B7-analytics.png)
+
+
+### B6 – Kiểm tra HTTP ca 5
+
+![B6 – requests.http và phản hồi 200 Graded, score 8](anh/B6-http.png)
