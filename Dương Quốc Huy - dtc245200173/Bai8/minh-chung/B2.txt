@@ -1,14 +1,14 @@
 BAI8 | B2 | DUONG QUOC HUY
 MSSV: dtc245200173
 WORKDIR: D:\Code_demo\bai1\Dương Quốc Huy - dtc245200173\Bai8\OpsDemo
-NAME                                   IMAGE                                COMMAND                  SERVICE         CREATED         STATUS                   PORTS
-opsdemo-dtc245200173-backendworker-1   opsdemo-dtc245200173-backendworker   "dotnet BackendWorke…"   backendworker   6 minutes ago   Up 6 minutes (healthy)   0.0.0.0:5100->8080/tcp, [::]:5100->8080/tcp
-opsdemo-dtc245200173-webapi-1          opsdemo-dtc245200173-webapi          "dotnet WebApi.dll"      webapi          6 minutes ago   Up 6 minutes (healthy)   0.0.0.0:5000->8080/tcp, [::]:5000->8080/tcp
+docker compose ps
+SERVICE         STATUS
+backendworker   Up 9 seconds (healthy)
+webapi          Up 3 seconds (health: starting)
 GET /api/config
 {
   "student": "dtc245200173",
   "runMode": "docker-compose",
   "backendUrl": "http://backendworker:8080",
-  "machine": "66971572534c"
+  "machine": "d515afd28fed"
 }
-

@@ -6,7 +6,7 @@
 
 - `OpsDemo/` gồm WebApi và BackendWorker, chạy riêng hoặc bằng Compose.
 - `EduSubmitCompose/` dùng mã Bài 7, bổ sung Dockerfile, health check và Compose.
-- `anh/` chứa ảnh minh chứng sau khi chụp.
+- `anh/` chứa ảnh chụp nhật ký kiểm thử, `minh-chung/` chứa kết quả dạng văn bản.
 
 ## Ba câu hỏi đặt vấn đề đầu buổi
 
@@ -86,22 +86,22 @@ docker compose logs -f webapi
    để xem dừng êm. Bật lại rồi thử `docker compose kill backendworker` và
    `docker compose ps -a` để xem dừng ngay. Bật lại nếu còn cần chạy.
 
-Ảnh cần chụp khi chạy thật
+Các minh chứng chạy thực tế
 
 | Ảnh | Nội dung |
 | --- | --- |
-| B1 | Hai terminal chạy WebApi, BackendWorker và kết quả ca 4 |
-| B2 | `docker compose ps` có hai container healthy và ca 3 |
-| B3 | Ca 6 có HTTP 200, thời gian tăng và log retry của webapi |
+| B1 | WebApi, BackendWorker chạy riêng và kết quả gọi API |
+| B2 | `docker compose ps` và cấu hình chạy trong container |
+| B3 | Kết quả gọi API, thời gian và log retry của webapi |
 
 ### PT1 – Mất phản hồi
 
 Ghi dự đoán trước khi gửi ca 13 và 15. Khi Backend xử lý xong nhưng phản hồi lỗi,
 retry POST không có khóa có thể tạo hai task. Với cùng Idempotency-Key, Backend
 trả lại task cũ. Gửi ca 12, 13, 16, 14, 15, 16 theo thứ tự.
-Chụp phản hồi và danh sách task thành `PT1a.png`, `PT1b.png`.
+Kết quả phản hồi và danh sách task được lưu trong `minh-chung/PT1.txt`.
 
-Kết quả quan sát và giải thích cần ghi theo lần chạy thực tế.
+Kết quả thực tế trong PT1 cho thấy khi không dùng khóa có hai task cùng jobId. Khi dùng cùng khóa, Backend trả lại task đã tạo.
 
 Sau PT1, chạy `docker compose down` trong OpsDemo để giải phóng cổng.
 
@@ -124,8 +124,8 @@ http://localhost:15672. Trong `requests.http`, lấy submissionId từ ca 4 đ�
 | Ảnh | Nội dung |
 | --- | --- |
 | B4 | `docker compose ps` có bốn container, ba healthy |
-| B5 | Máy khách nhận điểm qua SignalR và tab Connections của RabbitMQ |
-| B6 | Ca 5 trả kết quả Graded với đúng MSSV |
+| B5 | Máy khách nhận điểm qua SignalR |
+| B6 | Trạng thái lượt nộp và thông báo Graded với đúng MSSV |
 
 ### PT2 – Dừng worker
 
@@ -139,8 +139,7 @@ docker compose start grading-worker
 docker compose logs grading-worker
 ```
 
-Gửi thêm hai lượt bằng ca 4 khi worker dừng. Chụp tab Queues có Ready,
-Consumers cùng terminal máy khách thành PT2a, log worker sau khi bật thành PT2b.
+PT2a ghi một lượt nộp và số thông điệp chờ khi worker dừng. PT2b ghi log chấm sau khi bật lại.
 
 ### PT3 – Dừng RabbitMQ
 
@@ -155,8 +154,7 @@ docker compose ps
 docker compose run --rm realtime-client
 ```
 
-Gửi ca 9 và ca 1 lúc broker dừng. Chụp phản hồi và bảng ps thành PT3a,
-lượt nộp sau khi bật lại thành PT3b.
+PT3a ghi phản hồi 503 và trạng thái container khi broker dừng. PT3b ghi kết quả máy khách sau khi bật lại.
 
 ### PT4 – Sai địa chỉ RabbitMQ
 
@@ -164,7 +162,7 @@ Dự đoán trước khi thử. Trong `compose.yaml`, tạm đổi
 `RabbitMQ__HostName: rabbitmq` của grading-worker thành `localhost`.
 Trong container, localhost trỏ về chính container đó.
 Chạy `docker compose up -d`, xem `docker compose ps -a` và
-`docker compose logs grading-worker`. Chụp cấu hình đã sửa và log thành PT4.
+`docker compose logs grading-worker`. Có thể dùng một container thử riêng với biến môi trường `RabbitMQ__HostName=localhost`; log thử được lưu trong PT4.
 Đổi lại thành `rabbitmq`, chạy `docker compose up -d` và kiểm tra ps.
 
 ## 5. Bài tập mở rộng
@@ -174,15 +172,97 @@ Chạy `docker compose up -d`, xem `docker compose ps -a` và
   rồi bật RabbitMQ.
 - BT4: Analytics.Worker có Dockerfile và profile `analytics`. Chạy
   `docker compose --profile analytics up -d --build`, gửi lượt nộp và xem
-  `docker compose logs analytics-worker`. Chụp log nhận và chấm bài cho B7.
+  `docker compose logs analytics-worker`. Log nhận và chấm bài được lưu ở B7.
 
 ## 6. Minh chứng và kết quả
 
 Ảnh cần thể hiện đường dẫn có MSSV hoặc mã commit ngắn, thao tác và kết quả.
-Lưu ảnh thực tế vào `anh/` rồi thêm liên kết tương ứng vào README.
-Các kết quả PT1–PT4 phải được đối chiếu với lần chạy thật.
+Ảnh bên dưới chụp trực tiếp các nhật ký chạy thực tế trong VS Code. Bản văn bản đầy đủ nằm trong `minh-chung/`.
+PT1–PT4 được đối chiếu với nhật ký của lần chạy thực tế.
 
 ## 7. Dừng hệ thống
 
 Trong từng thư mục Compose, chạy `docker compose down`.
 Không đưa `bin/`, `obj/`, `.vs/` lên Git.
+
+## 8. Ảnh minh chứng
+
+### B1
+
+![B1](anh/B1.jpg)
+
+[Nhật ký B1](minh-chung/B1.txt)
+
+### B2
+
+![B2](anh/B2.jpg)
+
+[Nhật ký B2](minh-chung/B2.txt)
+
+### B3
+
+![B3](anh/B3.jpg)
+
+[Nhật ký B3](minh-chung/B3.txt)
+
+### PT1
+
+![PT1](anh/PT1.jpg)
+
+[Nhật ký PT1](minh-chung/PT1.txt)
+
+### B4
+
+![B4](anh/B4.jpg)
+
+[Nhật ký B4](minh-chung/B4.txt)
+
+### B5
+
+![B5](anh/B5.jpg)
+
+[Nhật ký B5](minh-chung/B5.txt)
+
+### B6
+
+![B6](anh/B6.jpg)
+
+[Nhật ký B6](minh-chung/B6.txt)
+
+### B7
+
+![B7](anh/B7.jpg)
+
+[Nhật ký B7](minh-chung/B7.txt)
+
+### PT2a
+
+![PT2a](anh/PT2a.jpg)
+
+[Nhật ký PT2a](minh-chung/PT2a.txt)
+
+### PT2b
+
+![PT2b](anh/PT2b.jpg)
+
+[Nhật ký PT2b](minh-chung/PT2b.txt)
+
+### PT3a
+
+![PT3a](anh/PT3a.jpg)
+
+[Nhật ký PT3a](minh-chung/PT3a.txt)
+
+### PT3b
+
+![PT3b](anh/PT3b.jpg)
+
+[Nhật ký PT3b](minh-chung/PT3b.txt)
+
+### PT4
+
+![PT4](anh/PT4.jpg)
+
+[Nhật ký PT4](minh-chung/PT4.txt)
+
+
