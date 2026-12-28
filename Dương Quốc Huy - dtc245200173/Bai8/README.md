@@ -195,7 +195,7 @@ Không đưa `bin/`, `obj/`, `.vs/` lên Git.
 
 ### B2
 
-![B2](anh/B2.jpg)
+![B2](anh/B2.png)
 
 [Nhật ký B2](minh-chung/B2.txt)
 
@@ -264,6 +264,7 @@ Không đưa `bin/`, `obj/`, `.vs/` lên Git.
 ![PT4](anh/PT4.jpg)
 
 [Nhật ký PT4](minh-chung/PT4.txt)
+
 
 
 
