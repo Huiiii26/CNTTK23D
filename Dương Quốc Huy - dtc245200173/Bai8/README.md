@@ -207,7 +207,7 @@ Không đưa `bin/`, `obj/`, `.vs/` lên Git.
 
 ### PT1
 
-![PT1](anh/PT1.png)
+![PT1 không khóa](anh/PT1.png)
 
 
 
@@ -272,6 +272,7 @@ PT1 có khóa – lệnh gửi với Idempotency-Key.
 ![PT4](anh/PT4.png)
 
 [Nhật ký PT4](minh-chung/PT4.txt)
+
 
 
 
