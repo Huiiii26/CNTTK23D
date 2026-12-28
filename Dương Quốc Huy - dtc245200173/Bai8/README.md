@@ -257,7 +257,7 @@ PT1 có khóa – lệnh gửi với Idempotency-Key.
 
 ### PT3a
 
-![PT3a](anh/PT3a.jpg)
+![PT3a](anh/PT3a.png)
 
 [Nhật ký PT3a](minh-chung/PT3a.txt)
 
@@ -272,6 +272,7 @@ PT1 có khóa – lệnh gửi với Idempotency-Key.
 ![PT4](anh/PT4.jpg)
 
 [Nhật ký PT4](minh-chung/PT4.txt)
+
 
 
 
