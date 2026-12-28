@@ -221,7 +221,7 @@ PT1 có khóa – lệnh gửi với Idempotency-Key.
 
 ### B4
 
-![B4](anh/B4.jpg)
+![B4](anh/B4.png)
 
 [Nhật ký B4](minh-chung/B4.txt)
 
@@ -272,6 +272,7 @@ PT1 có khóa – lệnh gửi với Idempotency-Key.
 ![PT4](anh/PT4.jpg)
 
 [Nhật ký PT4](minh-chung/PT4.txt)
+
 
 
 
