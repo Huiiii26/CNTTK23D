@@ -269,9 +269,10 @@ PT1 có khóa – lệnh gửi với Idempotency-Key.
 
 ### PT4
 
-![PT4](anh/PT4.jpg)
+![PT4](anh/PT4.png)
 
 [Nhật ký PT4](minh-chung/PT4.txt)
+
 
 
 
