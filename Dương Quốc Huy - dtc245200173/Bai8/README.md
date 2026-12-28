@@ -209,6 +209,14 @@ Không đưa `bin/`, `obj/`, `.vs/` lên Git.
 
 ![PT1](anh/PT1.png)
 
+
+
+PT1 có khóa – lệnh gửi với Idempotency-Key.
+
+![PT1 có khóa](anh/PT1-co-khoa.png)
+
+Ảnh hiện chưa hiển thị kết quả tạo task. Xem kết quả so sánh trong nhật ký bên dưới.
+
 [Nhật ký PT1](minh-chung/PT1.txt)
 
 ### B4
@@ -264,6 +272,7 @@ Không đưa `bin/`, `obj/`, `.vs/` lên Git.
 ![PT4](anh/PT4.jpg)
 
 [Nhật ký PT4](minh-chung/PT4.txt)
+
 
 
 
