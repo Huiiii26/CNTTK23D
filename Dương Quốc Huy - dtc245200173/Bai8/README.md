@@ -231,6 +231,12 @@ PT1 có khóa – lệnh gửi với Idempotency-Key.
 
 [Nhật ký B5](minh-chung/B5.txt)
 
+#### RabbitMQ Connections
+
+Ảnh bổ sung các kết nối Grading.Worker, Notification.Api và Analytics.Worker trên RabbitMQ Management.
+
+![RabbitMQ Connections](anh/RabbitMQ-Connections.png)
+
 ### B6
 
 ![B6](anh/B6.png)
